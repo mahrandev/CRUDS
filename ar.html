@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>نظام إدارة المنتجات</title>
+</head>
+
+<body>
+
+    <main class="crud">
+        <header class="head">
+            <h1>نظام إدارة المنتجات</h1>
+            <p>واجهة بسيطة لإدارة المنتجات</p>
+            <button id="dark-mode-toggle" aria-label="Toggle Dark Mode">🌙</button>
+            <a href="index.html" class="lang-switch" aria-label="Switch to English">EN</a>
+        </header>
+
+        <section class="inputs">
+            <input type="text" id="title" placeholder="عنوان المنتج" aria-label="عنوان المنتج">
+            <div class="price">
+                <input type="number" id="price" placeholder="السعر" aria-label="السعر">
+                <input type="number" id="taxes" placeholder="الضرائب" aria-label="الضرائب">
+                <input type="number" id="ads" placeholder="الإعلانات" aria-label="الإعلانات">
+                <input type="number" id="discount" placeholder="الخصم" aria-label="الخصم">
+                <small id="total" aria-live="polite"></small>
+            </div>
+            <input id="count" type="number" placeholder="العدد" aria-label="العدد">
+            <input id="category" type="text" placeholder="الفئة" aria-label="الفئة">
+            <button id="submit" aria-label="إنشاء منتج جديد">إنشاء</button>
+        </section>
+
+        <section class="outputs">
+            <div class="searchBlock">
+                <input type="text" id="search" placeholder="بحث..." aria-label="بحث في المنتجات">
+                <div class="btnSearch">
+                    <button id="searchTitle" aria-label="البحث باستخدام العنوان">بحث بالعنوان</button>
+                    <button id="searchCategory" aria-label="البحث باستخدام الفئة">بحث بالفئة</button>
+                </div>
+            </div>
+            <div id="deleteAll" role="status" aria-live="polite"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المعرف</th>
+                        <th>العنوان</th>
+                        <th>السعر</th>
+                        <th>الضرائب</th>
+                        <th>الإعلانات</th>
+                        <th>الخصم</th>
+                        <th>الإجمالي</th>
+                        <th>الفئة</th>
+                        <th>تحديث</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="tBody">
+                    <!-- Product rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

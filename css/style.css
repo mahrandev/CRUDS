@@ -1,0 +1,254 @@
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #1c1e21;
+    --input-bg: #ffffff;
+    --input-focus-bg: #f5f6f7;
+    --primary-btn-bg: #6a0dad;
+    --primary-btn-hover-bg: #800080;
+    --total-bg-error: #a00d02;
+    --total-bg-success: #040;
+    --header-color: #333;
+    --table-header-bg: #e9ebee;
+    --table-border-color: #ddd;
+}
+
+body.dark-mode {
+    --bg-color: #18191a;
+    --text-color: #e4e6eb;
+    --input-bg: #3a3b3c;
+    --input-focus-bg: #4e4f50;
+    --primary-btn-bg: #9370db;
+    --primary-btn-hover-bg: #8a2be2;
+    --total-bg-error: #a00d02;
+    --total-bg-success: #006400;
+    --header-color: #f5f6f7;
+    --table-header-bg: #242526;
+    --table-border-color: #444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+.crud {
+  width: 80%;
+  max-width: 900px;
+  margin: auto;
+}
+
+.head {
+  text-align: center;
+  margin: 20px 0;
+  position: relative;
+}
+
+.head h1 {
+    color: var(--header-color);
+    text-transform: uppercase;
+}
+
+#dark-mode-toggle {
+    position: absolute;
+    top: 10px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+html[dir="ltr"] #dark-mode-toggle {
+    right: 10px;
+}
+
+html[dir="rtl"] #dark-mode-toggle {
+    left: 10px;
+}
+
+.lang-switch {
+    position: absolute;
+    top: 15px;
+    padding: 5px 10px;
+    background-color: var(--primary-btn-bg);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+html[dir="ltr"] .lang-switch {
+    left: 10px;
+}
+
+html[dir="rtl"] .lang-switch {
+    right: 10px;
+}
+
+input {
+  width: 100%;
+  height: 40px;
+  outline: none;
+  border: 1px solid var(--table-border-color);
+  background: var(--input-bg);
+  margin: 4px 0;
+  border-radius: 5px;
+  padding: 10px;
+  color: var(--text-color);
+  transition: background 0.2s, transform 0.2s;
+}
+
+input:focus {
+  background: var(--input-focus-bg);
+  transform: scale(1.02);
+}
+
+.price {
+    display: flex;
+    gap: 10px;
+}
+
+.price input {
+  flex: 1;
+}
+
+#total {
+  background: var(--total-bg-error);
+  padding: 10px 5px;
+  border-radius: 5px;
+  color: #fff;
+}
+
+html[lang="ar"] #total::before {
+  content: "الإجمالي: ";
+}
+
+html[lang="en"] #total::before {
+  content: "Total: ";
+}
+
+button {
+  width: 100%;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: var(--primary-btn-bg);
+  color: #fff;
+  transition: 0.3s;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+button:hover {
+  background: var(--primary-btn-hover-bg);
+  letter-spacing: 1px;
+}
+
+.btnSearch {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.btnSearch button {
+  width: 50%;
+}
+
+#deleteAll {
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  text-align: center;
+  margin: 10px 0;
+  border-collapse: collapse;
+}
+
+table th {
+  text-transform: uppercase;
+  background-color: var(--table-header-bg);
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid var(--table-border-color);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .crud {
+        width: 95%;
+    }
+}
+
+@media (max-width: 768px) {
+    .head h1 {
+        font-size: 1.5rem;
+    }
+
+    .price {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .btnSearch {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .btnSearch button {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .head {
+        margin: 10px 0;
+        padding: 0 50px; /* Add padding to prevent overlap with buttons */
+    }
+
+    .head h1 {
+        font-size: 1.2rem;
+    }
+
+    .lang-switch {
+        top: 15px; /* Reset top position */
+        font-size: 0.8rem;
+    }
+
+    #dark-mode-toggle {
+        top: 10px; /* Reset top position */
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Hide less important columns on very small screens */
+    th:nth-child(4),
+    td:nth-child(4), /* Taxes */
+    th:nth-child(5),
+    td:nth-child(5), /* Ads */
+    th:nth-child(6),
+    td:nth-child(6) { /* Discount */
+        display: none;
+    }
+}
